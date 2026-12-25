@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
+import { IndustryProjects } from './components/IndustryProjects';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
 import { Achievements } from './components/Achievements';
@@ -26,6 +27,7 @@ export const App: React.FC = () => {
         <Hero onOpenResumeModal={() => setIsResumeModalOpen(true)} />
         <About />
         <Projects onSelectProject={(project) => setSelectedProject(project)} />
+        <IndustryProjects />
         <Skills />
         <Experience />
         <Achievements />

@@ -22,6 +22,16 @@ export interface Project {
   featured?: boolean;
 }
 
+export interface IndustryProject {
+  id: string;
+  title: string;
+  organization: string;
+  domain: string;
+  status: string;
+  description: string;
+  iconName: 'Factory' | 'FileSearch' | 'ScanFace' | 'Building2' | 'ShieldCheck';
+}
+
 export interface ExperienceItem {
   role: string;
   organization: string;
@@ -652,10 +662,58 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   }
 ];
 
+export const INDUSTRY_PROJECTS: IndustryProject[] = [
+  {
+    id: "atlas-copco",
+    title: "Atlas Copco",
+    organization: "Atlas Copco",
+    domain: "Industrial Systems",
+    status: "Completed",
+    description: "Industry-collaborative project delivered with Atlas Copco.",
+    iconName: "Factory",
+  },
+  {
+    id: "audit-twin",
+    title: "Audit Twin",
+    organization: "Audit Twin",
+    domain: "Audit & Digital Twin",
+    status: "Completed",
+    description: "Industry project focused on Audit Twin.",
+    iconName: "FileSearch",
+  },
+  {
+    id: "cdac-deepfake",
+    title: "CDAC Deepfake",
+    organization: "C-DAC",
+    domain: "AI & Deepfake Detection",
+    status: "Completed",
+    description: "Industry project with C-DAC in the deepfake detection domain.",
+    iconName: "ScanFace",
+  },
+  {
+    id: "ventek-soln",
+    title: "Ventek Soln",
+    organization: "Ventek Solutions",
+    domain: "Industry Collaboration",
+    status: "Completed",
+    description: "Industry project completed with Ventek Solutions.",
+    iconName: "Building2",
+  },
+  {
+    id: "cdac-cyber",
+    title: "CDAC Cyber",
+    organization: "C-DAC",
+    domain: "Cybersecurity",
+    status: "Completed",
+    description: "Industry project with C-DAC in the cybersecurity domain.",
+    iconName: "ShieldCheck",
+  },
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
     role: "Research Intern",
-    organization: "Bharat Space Education Research Centre (with ISRO)",
+    organization: "Bharat Space Education Research Centre (BSERC, with ISRO)",
     period: "Dec 2025 – Jan 2026",
     type: "Internship",
     location: "Remote",
@@ -664,6 +722,17 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Studied satellite data telemetry analysis, sensor instrumentation, and aerospace systems architecture."
     ],
     technologies: ["Space Technologies", "Engineering Methodologies", "Systems Design", "Telemetry Analysis"]
+  },
+  {
+    role: "Research Intern",
+    organization: "Deepcytes UK Research Lab",
+    period: "Research Lab Internship",
+    type: "Internship",
+    location: "UK (Remote)",
+    highlights: [
+      "Selected for a research internship at Deepcytes UK Research Lab."
+    ],
+    technologies: ["Research"]
   },
   {
     role: "Open Source Contributor",

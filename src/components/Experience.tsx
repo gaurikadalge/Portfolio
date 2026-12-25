@@ -3,6 +3,72 @@ import { Briefcase, Calendar, MapPin, Sparkles } from 'lucide-react';
 import { EXPERIENCES } from '../data/portfolioData';
 
 export const Experience: React.FC = () => {
+  const internships = EXPERIENCES.filter((e) => e.type === 'Internship');
+  const otherExperiences = EXPERIENCES.filter((e) => e.type !== 'Internship');
+
+  const renderExperienceRow = (exp: (typeof EXPERIENCES)[number], idx: number) => (
+    <div
+      key={`${exp.organization}-${idx}`}
+      className="p-6 sm:p-8 hover:bg-stone-50/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    >
+      {/* Column 1: Timeline & Type */}
+      <div className="lg:col-span-3 space-y-1.5">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono text-stone-500 uppercase tracking-wider">
+          <Calendar size={13} className="text-amber-600" />
+          <span>{exp.period}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`px-2.5 py-0.5 rounded text-[11px] font-semibold ${
+              exp.type === 'Internship'
+                ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                : 'bg-stone-100 text-stone-700'
+            }`}
+          >
+            {exp.type}
+          </span>
+          <span className="text-xs text-stone-400 flex items-center gap-1">
+            <MapPin size={11} /> {exp.location}
+          </span>
+        </div>
+      </div>
+
+      {/* Column 2: Role & Organization */}
+      <div className="lg:col-span-4 space-y-1">
+        <h3 className="font-display-hero text-xl text-[#0F0E0D]">
+          {exp.role}
+        </h3>
+        <div className="text-sm font-semibold text-amber-800">
+          {exp.organization}
+        </div>
+      </div>
+
+      {/* Column 3: Responsibilities & Tech Stack */}
+      <div className="lg:col-span-5 space-y-3">
+        <ul className="space-y-1.5">
+          {exp.highlights.map((h, i) => (
+            <li key={i} className="text-xs sm:text-sm text-stone-600 leading-relaxed flex items-start gap-2">
+              <span className="text-amber-600 font-bold shrink-0 mt-0.5">•</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Tech Tags */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {exp.technologies.map((tech, tIdx) => (
+            <span
+              key={tIdx}
+              className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-stone-700"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <section id="experience" className="py-24 sm:py-32 bg-[#FBFBFA]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -19,69 +85,33 @@ export const Experience: React.FC = () => {
           </div>
 
           <p className="text-sm sm:text-base text-stone-600 max-w-md">
-            Applied engineering research with space organizations, international open-source contribution, and corporate data analytics simulations.
+            Research internships with space organizations and UK research labs, international open-source contribution, and corporate data analytics simulations.
           </p>
         </div>
 
-        {/* Editorial Table / Row Format — Direct Reference to Madison Layout */}
-        <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
-          <div className="divide-y divide-stone-200/80">
-            {EXPERIENCES.map((exp, idx) => (
-              <div
-                key={idx}
-                className="p-6 sm:p-8 hover:bg-stone-50/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-              >
-                {/* Column 1: Timeline & Type */}
-                <div className="lg:col-span-3 space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono text-stone-500 uppercase tracking-wider">
-                    <Calendar size={13} className="text-amber-600" />
-                    <span>{exp.period}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-stone-100 text-stone-700">
-                      {exp.type}
-                    </span>
-                    <span className="text-xs text-stone-400 flex items-center gap-1">
-                      <MapPin size={11} /> {exp.location}
-                    </span>
-                  </div>
-                </div>
+        {/* Internships Highlight Group */}
+        <div className="mb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 mb-3">
+            <Briefcase size={13} className="text-amber-600" />
+            <span>Internships ({internships.length})</span>
+          </div>
+          <div className="bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden">
+            <div className="divide-y divide-stone-200/80">
+              {internships.map((exp, idx) => renderExperienceRow(exp, idx))}
+            </div>
+          </div>
+        </div>
 
-                {/* Column 2: Role & Organization */}
-                <div className="lg:col-span-4 space-y-1">
-                  <h3 className="font-display-hero text-xl text-[#0F0E0D]">
-                    {exp.role}
-                  </h3>
-                  <div className="text-sm font-semibold text-amber-800">
-                    {exp.organization}
-                  </div>
-                </div>
-
-                {/* Column 3: Responsibilities & Tech Stack */}
-                <div className="lg:col-span-5 space-y-3">
-                  <ul className="space-y-1.5">
-                    {exp.highlights.map((h, i) => (
-                      <li key={i} className="text-xs sm:text-sm text-stone-600 leading-relaxed flex items-start gap-2">
-                        <span className="text-amber-600 font-bold shrink-0 mt-0.5">•</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {exp.technologies.map((tech, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 text-stone-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* Open Source & Job Simulations */}
+        <div>
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500 mb-3">
+            <Sparkles size={13} className="text-amber-600" />
+            <span>Open Source & Simulations</span>
+          </div>
+          <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm overflow-hidden">
+            <div className="divide-y divide-stone-200/80">
+              {otherExperiences.map((exp, idx) => renderExperienceRow(exp, idx))}
+            </div>
           </div>
         </div>
 
