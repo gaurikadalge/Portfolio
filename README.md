@@ -32,7 +32,7 @@ Designed with an editorial aesthetic featuring modern typography, warm ambient l
 1. **Editorial Hero Section**:
    - Styled after modern high-end editorial portfolios with warm sunburst ambient halo.
    - High-resolution cutout portrait with smooth gradient blend.
-   - Status indicators, quick academic credentials (9.2 CGPA • VIT Pune), and instant CV access.
+   - Status indicators, quick academic credentials (9.3 CGPA • VIT Pune), and instant CV access.
 
 2. **Interactive Projects Explorer**:
    - Categorized by **Software Engineering**, **AI / ML / LLM**, **FinTech**, **Hardware & Robotics**, and **IoT & Research**.

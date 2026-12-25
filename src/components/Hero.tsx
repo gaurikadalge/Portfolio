@@ -67,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResumeModal }) => {
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-stone-100 text-stone-800 border border-stone-200">
                 <Sparkles size={12} className="text-amber-600" />
-                9.2 CGPA • VIT Pune
+                9.3 CGPA • VIT Pune
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
                 <Award size={12} className="text-amber-600" />

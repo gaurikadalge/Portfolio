@@ -29,7 +29,7 @@ export interface IndustryProject {
   domain: string;
   status: string;
   description: string;
-  iconName: 'Factory' | 'FileSearch' | 'ScanFace' | 'Building2' | 'ShieldCheck';
+  iconName: 'Factory' | 'FileSearch' | 'ScanFace' | 'Building2' | 'ShieldCheck' | 'Bot';
 }
 
 export interface ExperienceItem {
@@ -76,7 +76,7 @@ export const PERSONAL_INFO = {
     institution: "Vishwakarma Institute of Technology, Pune",
     degree: "B.Tech in Computer Science and Engineering (Artificial Intelligence)",
     timeline: "2024 – Present",
-    cgpa: "9.2 / 10.0",
+    cgpa: "9.3 / 10.0",
     highlights: [
       "Specialized in Artificial Intelligence, Multi-Agent Systems, Autonomous Robotics and Data Engineering",
       "Active leader across campus technical boards, TPO Alumni Council, and Investment Forum",
@@ -118,7 +118,7 @@ export const PERSONAL_INFO = {
     }
   ],
   stats: [
-    { label: "Academic CGPA", value: "9.2" },
+    { label: "Academic CGPA", value: "9.3" },
     { label: "Patent Pending", value: "1 (CIPC)" },
     { label: "National Finalist", value: "3x" },
     { label: "Public Repositories", value: "20+" },
@@ -707,6 +707,15 @@ export const INDUSTRY_PROJECTS: IndustryProject[] = [
     status: "Completed",
     description: "Industry project with C-DAC in the cybersecurity domain.",
     iconName: "ShieldCheck",
+  },
+  {
+    id: "gearup-gesture-rover",
+    title: "AI-Powered Gesture Controlled 4WD Rover",
+    organization: "Gearup Technologies",
+    domain: "Edge AI & Robotics",
+    status: "Completed",
+    description: "Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
+    iconName: "Bot",
   },
 ];
 

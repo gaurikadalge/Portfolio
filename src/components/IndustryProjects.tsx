@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Bot,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -23,6 +24,8 @@ export const IndustryProjects: React.FC = () => {
         return <Building2 size={22} />;
       case 'ShieldCheck':
         return <ShieldCheck size={22} />;
+      case 'Bot':
+        return <Bot size={22} />;
     }
   };
 
@@ -94,36 +97,35 @@ export const IndustryProjects: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
 
-          {/* Editorial Summary Card to balance the 3x2 grid */}
-          <div className="bg-[#0F0E0D] text-white rounded-3xl p-7 sm:p-8 shadow-lg flex flex-col justify-between relative overflow-hidden">
-            <div
-              className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-amber-500/20 blur-3xl pointer-events-none"
-              aria-hidden="true"
-            />
-            <div className="relative z-10">
-              <div className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">
-                Portfolio Snapshot
-              </div>
-              <div className="font-display-hero text-5xl text-white mb-2">
-                0{INDUSTRY_PROJECTS.length}
-              </div>
-              <h3 className="font-display-hero text-xl text-amber-200 mb-3">
+        {/* Full-Width Editorial Summary Bar */}
+        <div className="mt-8 bg-[#0F0E0D] text-white rounded-3xl p-7 sm:p-9 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+          <div
+            className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-amber-500/20 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <div className="font-display-hero text-4xl sm:text-5xl text-amber-400 shrink-0">
+              0{INDUSTRY_PROJECTS.length}
+            </div>
+            <div>
+              <h3 className="font-display-hero text-lg sm:text-xl text-white">
                 Industry Engagements
               </h3>
-              <p className="text-sm text-stone-300 leading-relaxed">
-                Spanning industrial systems, audit digital twins, deepfake detection, cybersecurity, and partner-led engineering solutions.
+              <p className="text-sm text-stone-300 leading-relaxed max-w-2xl mt-1">
+                Spanning industrial systems, audit digital twins, deepfake detection, cybersecurity, Edge AI robotics, and partner-led engineering solutions.
               </p>
             </div>
+          </div>
 
-            <div className="relative z-10 mt-6 pt-4 border-t border-stone-800">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors"
-              >
-                <span>Open to industry collaborations →</span>
-              </a>
-            </div>
+          <div className="relative z-10 shrink-0">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#0F0E0D] bg-amber-400 hover:bg-amber-300 transition-colors"
+            >
+              <span>Open to industry collaborations →</span>
+            </a>
           </div>
         </div>
       </div>
