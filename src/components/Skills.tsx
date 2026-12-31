@@ -26,29 +26,29 @@ export const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-24 sm:py-32 bg-stone-50/60 border-t border-stone-200/80">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section id="skills" className="py-16 sm:py-20 bg-[#FBFBFA] border-t border-stone-200/80">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-600 mb-3">
-            <Cpu size={14} />
+        <div className="max-w-2xl mb-10">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-600 mb-2">
+            <Cpu size={13} />
             <span>Technical Capabilities</span>
           </div>
-          <h2 className="font-display-hero text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#0F0E0D]">
+          <h2 className="font-display-hero text-3xl sm:text-4xl lg:text-[2.65rem] uppercase tracking-tight text-[#0F0E0D]">
             TECHNICAL SKILLS
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
-            Curated toolkit built through intensive coursework, open-source contributions, patent research, and national robotics hackathons. Categorized by functional engineering discipline.
+          <p className="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Toolkit built across AI/ML engineering, backend systems, open-source contributions, patent research, and national hackathons.
           </p>
         </div>
 
         {/* Tab Controls for Category Selection */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-7 no-scrollbar">
           {SKILL_CATEGORIES.map((cat, idx) => (
             <button
               key={idx}
               onClick={() => setActiveTab(idx)}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider shrink-0 transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-semibold uppercase tracking-wider shrink-0 transition-all ${
                 activeTab === idx
                   ? 'bg-[#0F0E0D] text-white shadow-sm'
                   : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 hover:border-stone-300'
@@ -63,17 +63,17 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Active Category Spotlight */}
-        <div className="glass-panel rounded-3xl p-6 sm:p-10 mb-12 shadow-sm border border-stone-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-stone-200/80">
-            <div className="flex items-center gap-3.5">
-              <div className="p-3.5 rounded-2xl bg-amber-100 text-amber-900">
+        <div className="glass-panel rounded-2xl p-5 sm:p-7 mb-8 shadow-sm border border-stone-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-stone-200/80">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-amber-100 text-amber-900">
                 {getCategoryIcon(SKILL_CATEGORIES[activeTab].iconName)}
               </div>
               <div>
-                <h3 className="font-display-hero text-2xl text-[#0F0E0D]">
+                <h3 className="font-display-hero text-lg sm:text-xl text-[#0F0E0D]">
                   {SKILL_CATEGORIES[activeTab].title}
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                <p className="text-xs text-stone-500 mt-0.5">
                   {SKILL_CATEGORIES[activeTab].description}
                 </p>
               </div>
@@ -81,23 +81,23 @@ export const Skills: React.FC = () => {
           </div>
 
           {/* Skills Badges Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
             {SKILL_CATEGORIES[activeTab].skills.map((skill, i) => (
               <div
                 key={i}
-                className={`p-3.5 rounded-2xl flex items-center justify-between gap-2 transition-all ${
+                className={`px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all ${
                   skill.highlight
-                    ? 'bg-white border-2 border-amber-300/80 shadow-xs'
+                    ? 'bg-white border border-amber-300 shadow-2xs'
                     : 'bg-stone-50/80 border border-stone-200/70 hover:bg-white'
                 }`}
               >
-                <span className={`text-xs sm:text-sm font-semibold ${
+                <span className={`text-xs font-semibold ${
                   skill.highlight ? 'text-stone-900' : 'text-stone-700'
                 }`}>
                   {skill.name}
                 </span>
                 {skill.highlight && (
-                  <Check size={14} className="text-amber-600 shrink-0" />
+                  <Check size={12} className="text-amber-600 shrink-0" />
                 )}
               </div>
             ))}
@@ -105,17 +105,17 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Comprehensive Grid of All Skill Domains */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {SKILL_CATEGORIES.map((cat, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-3xl p-6 border border-stone-200/80 shadow-2xs hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-2xs hover:shadow-sm transition-shadow"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2.5 rounded-xl bg-stone-100 text-stone-800">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="p-2 rounded-lg bg-stone-100 text-stone-800">
                   {getCategoryIcon(cat.iconName)}
                 </div>
-                <h4 className="font-display-hero text-base text-[#0F0E0D]">
+                <h4 className="font-display-hero text-sm text-[#0F0E0D]">
                   {cat.title}
                 </h4>
               </div>
@@ -124,7 +124,7 @@ export const Skills: React.FC = () => {
                 {cat.skills.map((skill, sIdx) => (
                   <span
                     key={sIdx}
-                    className={`px-2.5 py-1 rounded-md text-xs font-medium ${
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${
                       skill.highlight
                         ? 'bg-amber-50 text-amber-900 border border-amber-200 font-semibold'
                         : 'bg-stone-50 text-stone-700 border border-stone-200'

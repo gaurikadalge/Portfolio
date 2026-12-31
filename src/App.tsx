@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
 import { IndustryProjects } from './components/IndustryProjects';
+import { OpenSource } from './components/OpenSource';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
 import { Achievements } from './components/Achievements';
@@ -28,6 +29,7 @@ export const App: React.FC = () => {
         <About />
         <Projects onSelectProject={(project) => setSelectedProject(project)} />
         <IndustryProjects />
+        <OpenSource />
         <Skills />
         <Experience />
         <Achievements />

@@ -6,79 +6,79 @@ export const About: React.FC = () => {
   const interests = [
     { title: "Agentic AI & LLMs", desc: "Multi-agent systems, tool calling, structured outputs, and fallback orchestration." },
     { title: "Hybrid RAG & Retrieval", desc: "Dense/sparse fusion, Reciprocal Rank Fusion, cross-encoders, and citation validation." },
-    { title: "Autonomous Robotics & ROS2", desc: "Sensor fusion (LiDAR + camera via EKF), SLAM navigation, and obstacle costmaps." },
+    { title: "AI & Cybersecurity", desc: "Applied research at the intersection of AI/ML, redaction, zero trust, and deepfake detection." },
     { title: "FinTech & Data Engineering", desc: "Idempotent ELT reconciliation, general ledger audit trails, and financial compliance." },
-    { title: "IoT & Embedded Systems", desc: "LoRa mesh resilience, ESP32 microcontrollers, and edge AI prediction without cloud dependencies." },
+    { title: "Edge AI & IoT Systems", desc: "LoRa mesh resilience, ESP32 microcontrollers, sensor fusion, and offline edge prediction." },
     { title: "Full-Stack Software", desc: "FastAPI microservices, polyglot databases (Postgres, Mongo, pgvector), and Docker sandboxes." },
   ];
 
   return (
-    <section id="about" className="py-24 sm:py-32 bg-[#FBFBFA]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section id="about" className="py-16 sm:py-20 bg-[#FBFBFA] border-t border-stone-200/80">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-600 mb-3">
-            <Compass size={14} />
+        <div className="max-w-2xl mb-10">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-600 mb-2">
+            <Compass size={13} />
             <span>Profile & Engineering Ethos</span>
           </div>
-          <h2 className="font-display-hero text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#0F0E0D]">
+          <h2 className="font-display-hero text-3xl sm:text-4xl lg:text-[2.65rem] uppercase tracking-tight text-[#0F0E0D]">
             ABOUT ME
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed">
-            I am a Computer Science engineering student at Vishwakarma Institute of Technology, Pune, focused on bridging the gap between rigorous software engineering, modern machine learning intelligence, and physical autonomous hardware.
+          <p className="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Computer Science (AI) undergraduate at Vishwakarma Institute of Technology, Pune, developing end-to-end AI/ML solutions, Multimodal RAG pipelines, scalable backend services, and reliable full-stack applications.
           </p>
         </div>
 
         {/* 2-Column Grid: Academic Journey & Technical Pillars */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Education & Academic Credentials */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5">
             {/* Primary University Card */}
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="p-3 rounded-2xl bg-amber-100/70 text-amber-800">
-                  <GraduationCap size={24} />
+            <div className="glass-panel rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-amber-100/70 text-amber-800">
+                  <GraduationCap size={20} />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700">
                     Primary Degree
                   </span>
-                  <h3 className="font-display-hero text-lg sm:text-xl text-[#0F0E0D]">
+                  <h3 className="font-display-hero text-base sm:text-lg text-[#0F0E0D] leading-snug">
                     {PERSONAL_INFO.education.institution}
                   </h3>
                 </div>
               </div>
 
-              <div className="space-y-3 border-t border-stone-200/80 pt-4">
+              <div className="space-y-2.5 border-t border-stone-200/80 pt-3.5">
                 <div>
-                  <div className="text-sm font-semibold text-stone-800">
+                  <div className="text-xs sm:text-[13px] font-semibold text-stone-800">
                     {PERSONAL_INFO.education.degree}
                   </div>
-                  <div className="text-xs text-stone-500">
+                  <div className="text-[11px] text-stone-500">
                     {PERSONAL_INFO.education.timeline}
                   </div>
                 </div>
 
                 {/* CGPA Callout */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200">
-                  <Sparkles size={14} className="text-amber-600" />
-                  <span className="text-xs font-bold text-amber-950">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 border border-amber-200">
+                  <Sparkles size={12} className="text-amber-600" />
+                  <span className="text-[11px] font-bold text-amber-950">
                     Cumulative GPA: {PERSONAL_INFO.education.cgpa}
                   </span>
                 </div>
 
-                <p className="text-xs text-stone-600 leading-relaxed pt-2">
-                  Specialized coursework in DBMS, Data Structures & Algorithms, Machine Learning, MLOps, Object-Oriented Programming, and Computer Networks.
+                <p className="text-[11px] text-stone-600 leading-relaxed pt-1">
+                  Relevant coursework: Data Structures &amp; Algorithms, DBMS, Object-Oriented Programming, Operating Systems, and Computer Networks.
                 </p>
               </div>
 
               {/* Schooling Highlights */}
-              <div className="mt-6 pt-5 border-t border-stone-200/80 space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-stone-400">
+              <div className="mt-5 pt-4 border-t border-stone-200/80 space-y-2">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
                   Academic Foundation
                 </div>
                 {PERSONAL_INFO.education.secondaryEducation.map((sec, idx) => (
-                  <div key={idx} className="flex items-center justify-between text-xs py-1">
+                  <div key={idx} className="flex items-center justify-between text-[11px] py-0.5">
                     <span className="text-stone-700 font-medium">{sec.school}</span>
                     <span className="font-bold text-stone-900 bg-stone-100 px-2 py-0.5 rounded">
                       {sec.score}
@@ -89,50 +89,50 @@ export const About: React.FC = () => {
             </div>
 
             {/* Patent & Intellectual Property Highlight */}
-            <div className="bg-stone-900 text-white rounded-3xl p-6 sm:p-7 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 translate-x-4 -translate-y-4 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-stone-900 text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
+              <div className="absolute top-0 right-0 translate-x-4 -translate-y-4 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
               
-              <div className="flex items-center gap-2.5 text-amber-400 mb-3">
-                <Award size={18} />
-                <span className="text-xs font-bold uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-amber-400 mb-2">
+                <Award size={15} />
+                <span className="text-[10px] font-bold uppercase tracking-wider">
                   Intellectual Property
                 </span>
               </div>
 
-              <h4 className="font-display-hero text-lg text-white mb-2">
+              <h4 className="font-display-hero text-base text-white mb-1.5">
                 IoT Based Disaster Management System
               </h4>
 
-              <p className="text-xs text-stone-300 leading-relaxed mb-4">
+              <p className="text-[11px] text-stone-300 leading-relaxed mb-3">
                 Co-inventor of a patent-pending decentralized disaster mitigation system using LoRa Mesh and Edge AI for risk prediction during infrastructure collapse.
               </p>
 
-              <div className="inline-block px-3 py-1 rounded-md text-[11px] font-mono font-semibold bg-stone-800 text-amber-300 border border-stone-700">
+              <div className="inline-block px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold bg-stone-800 text-amber-300 border border-stone-700">
                 South African Patent App No. 2026/05095 (CIPC)
               </div>
             </div>
           </div>
 
           {/* Right Column: Engineering Domains & Leadership */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5">
             {/* Core Interest Pillars */}
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-stone-500 mb-5">
-                <BookOpen size={16} className="text-amber-600" />
+            <div className="glass-panel rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-4">
+                <BookOpen size={14} className="text-amber-600" />
                 <span>Core Engineering Domains</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {interests.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl bg-stone-50 hover:bg-white border border-stone-200/80 hover:border-amber-200 transition-all shadow-2xs hover:shadow-sm"
+                    className="p-3.5 rounded-xl bg-stone-50 hover:bg-white border border-stone-200/80 hover:border-amber-200 transition-all shadow-2xs hover:shadow-xs"
                   >
-                    <h4 className="text-sm font-bold text-stone-900 mb-1 flex items-center gap-2">
+                    <h4 className="text-xs sm:text-[13px] font-bold text-stone-900 mb-1 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                       {item.title}
                     </h4>
-                    <p className="text-xs text-stone-600 leading-relaxed">
+                    <p className="text-[11px] text-stone-600 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -141,23 +141,23 @@ export const About: React.FC = () => {
             </div>
 
             {/* Leadership & Campus Roles */}
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-stone-500 mb-5">
-                <Users size={16} className="text-amber-600" />
+            <div className="glass-panel rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-4">
+                <Users size={14} className="text-amber-600" />
                 <span>Leadership & Student Councils</span>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {LEADERSHIP_ROLES.map((role, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-3 border-b border-stone-100 last:border-0 last:pb-0">
+                  <div key={idx} className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 pb-2.5 border-b border-stone-100 last:border-0 last:pb-0">
                     <div>
-                      <span className="text-sm font-bold text-stone-900">
+                      <span className="text-xs sm:text-[13px] font-bold text-stone-900">
                         {role.role}
                       </span>
-                      <span className="text-xs font-medium text-amber-700 ml-2">
+                      <span className="text-[11px] font-medium text-amber-700 ml-2">
                         • {role.organization}
                       </span>
-                      <p className="text-xs text-stone-500 mt-0.5">
+                      <p className="text-[11px] text-stone-500 mt-0.5 leading-relaxed">
                         {role.description}
                       </p>
                     </div>

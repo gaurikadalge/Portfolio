@@ -16,6 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     { label: 'About', href: '#about', id: 'about' },
     { label: 'Projects', href: '#projects', id: 'projects' },
     { label: 'Industry', href: '#industry-projects', id: 'industry-projects' },
+    { label: 'Open Source', href: '#open-source', id: 'open-source' },
     { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Experience', href: '#experience', id: 'experience' },
     { label: 'Achievements', href: '#achievements', id: 'achievements' },
@@ -50,30 +51,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#FBFBFA]/85 backdrop-blur-md border-b border-black/[0.06] shadow-sm py-3.5'
-          : 'bg-transparent py-5'
+          ? 'bg-[#FBFBFA]/85 backdrop-blur-md border-b border-black/[0.06] shadow-sm py-2.5'
+          : 'bg-transparent py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between">
         {/* Brand Logo */}
         <a
           href="#home"
           className="group flex items-center gap-1.5 focus:outline-none"
           aria-label="Gauri Vijay Kadalge Home"
         >
-          <span className="font-brand text-2xl tracking-tight text-[#0F0E0D] font-black group-hover:text-amber-800 transition-colors">
+          <span className="font-brand text-xl tracking-tight text-[#0F0E0D] font-black group-hover:text-amber-800 transition-colors">
             {PERSONAL_INFO.brandName}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-5">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className={`text-sm font-medium transition-colors relative py-1 ${
+              className={`text-[12.5px] font-medium whitespace-nowrap transition-colors relative py-1 ${
                 activeSection === link.id
                   ? 'text-[#0F0E0D] font-semibold'
                   : 'text-stone-600 hover:text-stone-900'
@@ -112,19 +113,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResumeModal }) => {
           {/* Resume Trigger */}
           <button
             onClick={onOpenResumeModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone-800 bg-white/90 hover:bg-white border border-stone-200 hover:border-stone-300 rounded-full shadow-sm transition-all hover:shadow"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-stone-800 bg-white/90 hover:bg-white border border-stone-200 hover:border-stone-300 rounded-full shadow-2xs transition-all hover:shadow-xs"
           >
-            <FileText size={14} className="text-amber-600" />
+            <FileText size={13} className="text-amber-600" />
             <span>CV</span>
           </button>
 
-          {/* Direct Contact Pill - styled like Madison template in reference image */}
+          {/* Direct Contact Pill */}
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white bg-[#0F0E0D] hover:bg-stone-800 rounded-full transition-all shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center gap-1 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white bg-[#0F0E0D] hover:bg-stone-800 rounded-full transition-all shadow-sm hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>Contact</span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={13} />
           </a>
         </div>
 

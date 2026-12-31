@@ -39,29 +39,29 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="p-6 sm:p-8 bg-stone-900 text-white relative">
+          <div className="p-5 sm:p-6 bg-stone-900 text-white relative">
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 p-2 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors"
               aria-label="Close dialog"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
 
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
-              <Sparkles size={14} />
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1.5">
+              <Sparkles size={13} />
               <span>Verified Candidate Credentials</span>
             </div>
-            <h3 className="font-display-hero text-2xl sm:text-3xl text-white">
-              Download Professional Resumes
+            <h3 className="font-display-hero text-xl sm:text-2xl text-white">
+              Download Resumes
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-stone-300">
-              Select the resume tailored to your team's engineering domain, or view the default comprehensive profile.
+            <p className="mt-1.5 text-xs text-stone-300">
+              Choose the CV tailored to your team's role — AI / ML Engineer or Software Development Engineer.
             </p>
           </div>
 
           {/* Resume Options List */}
-          <div className="p-6 sm:p-8 space-y-4">
+          <div className="p-5 sm:p-6 space-y-3">
             {PERSONAL_INFO.resumes.map((resume, idx) => (
               <div
                 key={idx}

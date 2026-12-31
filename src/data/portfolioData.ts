@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  category: 'Software Engineering' | 'AI / ML / LLM' | 'FinTech' | 'Hardware & Robotics' | 'IoT & Research';
+  category: 'Software Engineering' | 'AI / ML / LLM' | 'FinTech' | 'Edge AI & Embedded' | 'IoT & Research';
   tags: string[];
   metric?: string;
   status?: string;
@@ -30,6 +30,25 @@ export interface IndustryProject {
   status: string;
   description: string;
   iconName: 'Factory' | 'FileSearch' | 'ScanFace' | 'Building2' | 'ShieldCheck' | 'Bot';
+}
+
+export interface OpenSourceRepo {
+  fullName: string;
+  language: string;
+  stars: number;
+  description: string;
+  url: string;
+  mergedCount: number;
+  openCount: number;
+}
+
+export interface OpenSourcePR {
+  repo: string;
+  number: number;
+  title: string;
+  state: 'merged' | 'open';
+  date: string;
+  url: string;
 }
 
 export interface ExperienceItem {
@@ -68,9 +87,9 @@ export interface SkillCategory {
 export const PERSONAL_INFO = {
   name: "Gauri Vijay Kadalge",
   brandName: "Gauri.",
-  title: "Software & AI Systems Engineer",
-  tagline: "Building Intelligent Systems at the Intersection of Software and Hardware.",
-  bio: "I'm Gauri Vijay Kadalge, a Computer Science engineering student at VIT Pune passionate about architecting intelligent software systems, multi-agent AI pipelines, and real-world autonomous robotic solutions.",
+  title: "AI / ML Engineer & Software Development Engineer",
+  tagline: "Building End-to-End AI / ML Systems & Scalable Software.",
+  bio: "I'm Gauri Vijay Kadalge, a Computer Science (AI) undergraduate at VIT Pune focused on developing Multimodal RAG pipelines, multi-agent LLM systems, FastAPI backends, and reliable full-stack software solutions.",
   statusText: "Available for new opportunities",
   education: {
     institution: "Vishwakarma Institute of Technology, Pune",
@@ -78,7 +97,7 @@ export const PERSONAL_INFO = {
     timeline: "2024 – Present",
     cgpa: "9.3 / 10.0",
     highlights: [
-      "Specialized in Artificial Intelligence, Multi-Agent Systems, Autonomous Robotics and Data Engineering",
+      "Relevant Coursework: Data Structures & Algorithms, DBMS, Object-Oriented Programming, Operating Systems, Computer Networks",
       "Active leader across campus technical boards, TPO Alumni Council, and Investment Forum",
     ],
     secondaryEducation: [
@@ -103,25 +122,25 @@ export const PERSONAL_INFO = {
   },
   resumes: [
     {
-      title: "Comprehensive / AI Systems Resume",
+      title: "AI / ML Engineer Resume",
       filename: "Gauri_Vijay_Kadalge_AI_Systems_Resume.pdf",
       path: "./resumes/Gauri_Vijay_Kadalge_AI_Systems_Resume.pdf",
-      description: "Focus on LLM Agents, RAG Pipelines, Backend Architectures, and FinTech Systems",
+      description: "Multimodal RAG, LLM Agents, PyTorch, scikit-learn, FastAPI, MLOps & Cybersecurity AI",
       recommended: true,
     },
     {
-      title: "Robotics & Hardware Systems Resume",
+      title: "Software Development Engineer Resume",
       filename: "Gauri_Vijay_Kadalge_Robotics_IoT_Resume.pdf",
       path: "./resumes/Gauri_Vijay_Kadalge_Robotics_IoT_Resume.pdf",
-      description: "Focus on ROS2, Sensor Fusion, Embedded Systems, LoRaWAN, and Edge AI",
+      description: "DSA, OOP, DBMS, FastAPI, REST APIs, PostgreSQL, MongoDB, Docker & CI/CD",
       recommended: false,
     }
   ],
   stats: [
     { label: "Academic CGPA", value: "9.3" },
+    { label: "Open Source Repos", value: "8+" },
+    { label: "Merged / Total PRs", value: "16 / 21" },
     { label: "Patent Pending", value: "1 (CIPC)" },
-    { label: "National Finalist", value: "3x" },
-    { label: "Public Repositories", value: "20+" },
   ]
 };
 
@@ -157,8 +176,8 @@ export const PROJECTS: Project[] = [
     ],
     verifiedResults: [
       "Selected as Top Finalist at MumbaiHacks 2025 among thousands of competing teams.",
-      "Validated end-to-end receipt parsing pipeline across complex crumpled paper bills with high entity precision.",
-      "Achieved sub-second response times using Groq LPU inference for real-time customer voice queries."
+      "Delivered registration, login, dashboard charts, budget alerts, and voice integration through 5 merged team pull requests.",
+      "Kept parsing available during provider failures by chaining 4 LLM APIs (Groq, OpenAI, Gemini, Cohere) with a rule-based fallback."
     ],
     githubUrl: "https://github.com/gaurikadalge/FinBuddy-MumbaiHacks2025",
     imageThumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
@@ -205,7 +224,7 @@ export const PROJECTS: Project[] = [
     title: "Autonomous Navigation Robot — MAHE Mobility Challenge",
     shortDescription: "Modular ROS2 autonomous navigation robot with LiDAR and computer vision multi-sensor fusion for dynamic obstacle avoidance and SLAM.",
     fullDescription: "Engineered for the national MAHE Mobility Challenge, this autonomous mobile robot utilizes a modular ROS2 Humble architecture. It fuses 2D LiDAR planar scans with monocular visual odometry via an Extended Kalman Filter (EKF), executing real-time Simultaneous Localization and Mapping (SLAM) and adaptive path planning.",
-    category: "Hardware & Robotics",
+    category: "Edge AI & Embedded",
     tags: ["ROS2", "LiDAR", "Computer Vision", "Sensor Fusion", "Nav2", "SLAM", "Python/C++"],
     metric: "2nd Runner Up — MAHE Mobility Challenge",
     status: "National 2nd Runner Up",
@@ -265,8 +284,8 @@ export const PROJECTS: Project[] = [
       "Verifiable Security Dashboard & Cryptographic Audit Logs proving zero external network telemetry."
     ],
     verifiedResults: [
-      "Full offline execution verified with network interfaces disabled; zero dropped packets or failed calls.",
-      "Successfully processed scanned multi-page government documents through local OCR into structured DOCX reports."
+      "Full offline execution verified with network interfaces disabled; zero external API calls.",
+      "Guarded retrieval, document, and permission workflows against regressions with 123 test functions."
     ],
     githubUrl: "https://github.com/gaurikadalge/OFFAIR",
     imageThumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80",
@@ -346,7 +365,7 @@ export const PROJECTS: Project[] = [
     title: "Autonomous Medical Response Buggy — NXP Cup India 2026",
     shortDescription: "High-speed autonomous vehicle simulation and hardware track navigation with real-time sign recognition, lane detection, and patient QR tracking.",
     fullDescription: "Competed in NXP Cup India 2026: Autonomous Medical Response Challenge. Developed the perception and decision-making system enabling the NXP buggy to traverse simulated smart city road networks, interpret traffic guidance signs, identify emergency patients via QR scanning, and autonomously route to designated hospitals.",
-    category: "Hardware & Robotics",
+    category: "Edge AI & Embedded",
     tags: ["Autonomous Driving", "OpenCV", "QR Detection", "Sign Classification", "C++", "Python"],
     metric: "NXP Cup India 2026 Regional Finalist",
     status: "Regional Finalist",
@@ -413,7 +432,7 @@ export const PROJECTS: Project[] = [
     title: "AI-Powered Gesture Controlled 4WD Rover",
     shortDescription: "Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
     fullDescription: "An interactive robotics platform demonstrating human-machine vision interfaces. A host vision node tracks hand skeleton landmarks via Google MediaPipe, translates gestures into direction and speed vectors, and broadcasts low-latency control packets to an onboard ESP32 microcontroller.",
-    category: "Hardware & Robotics",
+    category: "Edge AI & Embedded",
     tags: ["ESP32", "MediaPipe", "OpenCV", "Python", "Deep Learning", "Arduino"],
     metric: "Sub-50ms Real-Time Vision Teleoperation",
     status: "Hardware Deployed",
@@ -618,9 +637,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ]
   },
   {
-    title: "Hardware, Robotics & IoT",
+    title: "Edge AI, Embedded & IoT",
     iconName: "Cpu",
-    description: "Autonomous robotics, spatial sensor fusion, and long-range mesh communications.",
+    description: "Autonomous navigation systems, spatial sensor fusion, and long-range mesh communications.",
     skills: [
       { name: "ROS2 (Robot Operating System)", highlight: true },
       { name: "LiDAR & Sensor Fusion (EKF)", highlight: true },
@@ -712,48 +731,145 @@ export const INDUSTRY_PROJECTS: IndustryProject[] = [
     id: "gearup-gesture-rover",
     title: "AI-Powered Gesture Controlled 4WD Rover",
     organization: "Gearup Technologies",
-    domain: "Edge AI & Robotics",
+    domain: "Edge AI & Embedded",
     status: "Completed",
     description: "Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
     iconName: "Bot",
   },
 ];
 
+export const OPEN_SOURCE_REPOS: OpenSourceRepo[] = [
+  {
+    fullName: "sympy/sympy",
+    language: "Python",
+    stars: 15257,
+    description: "A computer algebra system written in pure Python.",
+    url: "https://github.com/sympy/sympy",
+    mergedCount: 0,
+    openCount: 3,
+  },
+  {
+    fullName: "shuxiachai/academic-commercialization-agent",
+    language: "Python",
+    stars: 827,
+    description: "AI multi-agent tool turning research papers into cited commercialization assessments (CrewAI + FastAPI).",
+    url: "https://github.com/shuxiachai/academic-commercialization-agent",
+    mergedCount: 5,
+    openCount: 0,
+  },
+  {
+    fullName: "lrvx/lrvx",
+    language: "C++",
+    stars: 235,
+    description: "Framework for building trading systems.",
+    url: "https://github.com/lrvx/lrvx",
+    mergedCount: 1,
+    openCount: 0,
+  },
+  {
+    fullName: "glowfin-dev/Glowfin",
+    language: "Python",
+    stars: 54,
+    description: "Local-first RAG engine answering codebase questions with verified file:line citations.",
+    url: "https://github.com/glowfin-dev/Glowfin",
+    mergedCount: 1,
+    openCount: 1,
+  },
+  {
+    fullName: "rudrikasharma15/financial-advisory-bot",
+    language: "Python",
+    stars: 21,
+    description: "Open-source financial advisory bot (UI/UX contribution).",
+    url: "https://github.com/rudrikasharma15/financial-advisory-bot",
+    mergedCount: 0,
+    openCount: 1,
+  },
+  {
+    fullName: "Anuj2862/FinBuddy-MumbaiHacks2025",
+    language: "Python",
+    stars: 0,
+    description: "Voice-first financial assistant for India's informal economy — MumbaiHacks 2025.",
+    url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025",
+    mergedCount: 5,
+    openCount: 0,
+  },
+  {
+    fullName: "Anuj2862/Agent_Forge",
+    language: "Python",
+    stars: 0,
+    description: "Collaborative AI agent platform with modern UI theme and navigation.",
+    url: "https://github.com/Anuj2862/Agent_Forge",
+    mergedCount: 3,
+    openCount: 0,
+  },
+  {
+    fullName: "Kausty005/ZTNA-sentinal",
+    language: "Python",
+    stars: 0,
+    description: "Collaborative Zero Trust Network Access (ZTNA) project.",
+    url: "https://github.com/Kausty005/ZTNA-sentinal",
+    mergedCount: 1,
+    openCount: 0,
+  },
+];
+
+export const OPEN_SOURCE_PRS: OpenSourcePR[] = [
+  { repo: "glowfin-dev/Glowfin", number: 269, title: "fix(redact): mask typed lifetimes, nullable types, br/rb, and comma values", state: "open", date: "Dec 2026", url: "https://github.com/glowfin-dev/Glowfin/pull/269" },
+  { repo: "sympy/sympy", number: 32157, title: "fix(utilities): clamp unit order in timed() for durations >= 1000 s", state: "open", date: "Dec 2026", url: "https://github.com/sympy/sympy/pull/32157" },
+  { repo: "shuxiachai/academic-commercialization-agent", number: 1746, title: "fix(grounding): check source named next to a missing figure", state: "merged", date: "Dec 2026", url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/1746" },
+  { repo: "glowfin-dev/Glowfin", number: 265, title: "fix(redact): mask secrets inside language wrappers and string prefixes", state: "merged", date: "Dec 2026", url: "https://github.com/glowfin-dev/Glowfin/pull/265" },
+  { repo: "lrvx/lrvx", number: 1117, title: "fix(backtest,replay): deduct StableSwapCurve admin fee and match exchange rounding", state: "merged", date: "Dec 2026", url: "https://github.com/lrvx/lrvx/pull/1117" },
+  { repo: "sympy/sympy", number: 32099, title: "utilities: raise ValueError for infinities in as_int(strict=False)", state: "open", date: "Dec 2026", url: "https://github.com/sympy/sympy/pull/32099" },
+  { repo: "sympy/sympy", number: 32116, title: "utilities: reject negative and non-binary index keys in sift(binary=True)", state: "open", date: "Dec 2026", url: "https://github.com/sympy/sympy/pull/32116" },
+  { repo: "shuxiachai/academic-commercialization-agent", number: 1653, title: "fix(grounding): recognize currencies, articles, and extra bound qualifiers", state: "merged", date: "Dec 2026", url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/1653" },
+  { repo: "shuxiachai/academic-commercialization-agent", number: 1651, title: "fix(grounding): normalize currency slash scales and yr/year units", state: "merged", date: "Dec 2026", url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/1651" },
+  { repo: "shuxiachai/academic-commercialization-agent", number: 1640, title: "fix(grounding): allow thousands commas on upper end of dash ranges", state: "merged", date: "Dec 2026", url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/1640" },
+  { repo: "shuxiachai/academic-commercialization-agent", number: 1638, title: "fix(grounding): convert source units when checking bounded figures", state: "merged", date: "Dec 2026", url: "https://github.com/shuxiachai/academic-commercialization-agent/pull/1638" },
+  { repo: "Kausty005/ZTNA-sentinal", number: 2, title: "Gauri", state: "merged", date: "Dec 2026", url: "https://github.com/Kausty005/ZTNA-sentinal/pull/2" },
+  { repo: "Anuj2862/Agent_Forge", number: 5, title: "feat(ui): implement modern UI theme, sidebar navigation, top header", state: "merged", date: "Sep 2026", url: "https://github.com/Anuj2862/Agent_Forge/pull/5" },
+  { repo: "Anuj2862/Agent_Forge", number: 2, title: "Member 4", state: "merged", date: "Sep 2026", url: "https://github.com/Anuj2862/Agent_Forge/pull/2" },
+  { repo: "Anuj2862/Agent_Forge", number: 1, title: "Member 4", state: "merged", date: "Sep 2026", url: "https://github.com/Anuj2862/Agent_Forge/pull/1" },
+  { repo: "Anuj2862/FinBuddy-MumbaiHacks2025", number: 5, title: "Feat: Enhanced dashboard with Load More transactions and improved MongoDB", state: "merged", date: "Nov 2025", url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025/pull/5" },
+  { repo: "Anuj2862/FinBuddy-MumbaiHacks2025", number: 4, title: "Fix/voice integration", state: "merged", date: "Nov 2025", url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025/pull/4" },
+  { repo: "Anuj2862/FinBuddy-MumbaiHacks2025", number: 3, title: "Implement authentication system (Registration & Login)", state: "merged", date: "Nov 2025", url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025/pull/3" },
+  { repo: "Anuj2862/FinBuddy-MumbaiHacks2025", number: 2, title: "feat: Enhanced Dashboard with Interactive Charts and Budget Alerts", state: "merged", date: "Nov 2025", url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025/pull/2" },
+  { repo: "Anuj2862/FinBuddy-MumbaiHacks2025", number: 1, title: "fix: Add MongoDB connection on startup and fix database access issues", state: "merged", date: "Nov 2025", url: "https://github.com/Anuj2862/FinBuddy-MumbaiHacks2025/pull/1" },
+  { repo: "rudrikasharma15/financial-advisory-bot", number: 109, title: "UI/UX updated", state: "open", date: "Sep 2025", url: "https://github.com/rudrikasharma15/financial-advisory-bot/pull/109" },
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    role: "AI Analyst Intern",
+    organization: "DeepCytes Cyber Labs, UK (DC Fellowship Program)",
+    period: "Jun 2026 – Dec 2026",
+    type: "Internship",
+    location: "Remote",
+    highlights: [
+      "Selected for a 6-month remote fellowship working at the intersection of AI and cybersecurity."
+    ],
+    technologies: ["AI / ML", "Cybersecurity", "Applied Research"]
+  },
+  {
     role: "Research Intern",
-    organization: "Bharat Space Education Research Centre (BSERC, with ISRO)",
+    organization: "Bharat Space Education Research Centre",
     period: "Dec 2025 – Jan 2026",
     type: "Internship",
     location: "Remote",
     highlights: [
-      "Gained hands-on exposure to emerging space technologies, engineering design methodologies, and innovation frameworks within the space technology ecosystem.",
-      "Studied satellite data telemetry analysis, sensor instrumentation, and aerospace systems architecture."
+      "Studied satellite telemetry, sensor instrumentation and aerospace system architecture as a research intern."
     ],
-    technologies: ["Space Technologies", "Engineering Methodologies", "Systems Design", "Telemetry Analysis"]
-  },
-  {
-    role: "Research Intern",
-    organization: "Deepcytes UK Research Lab",
-    period: "Research Lab Internship",
-    type: "Internship",
-    location: "UK (Remote)",
-    highlights: [
-      "Selected for a research internship at Deepcytes UK Research Lab."
-    ],
-    technologies: ["Research"]
+    technologies: ["Satellite Telemetry", "Sensor Instrumentation", "Aerospace Systems"]
   },
   {
     role: "Open Source Contributor",
-    organization: "GirlScript Summer of Code (GSSoC '25)",
-    period: "Jul 2025 – Dec 2025",
+    organization: "GirlScript Summer of Code '25 and independent contributions",
+    period: "Jul 2025 – Present",
     type: "Open Source",
     location: "Remote",
     highlights: [
-      "Collaborated actively with maintainers and international contributors across production open-source repositories.",
-      "Strengthened advanced Git branching workflows, automated testing suites, and large-scale codebase navigation."
+      "Contributed to over 8 repositories on GitHub beyond my own, and actively contributing to open source."
     ],
-    technologies: ["Git", "GitHub Actions", "Collaborative Development", "Python", "Code Review"]
+    technologies: ["Python", "C++", "Git", "GitHub Actions", "Code Review"]
   },
   {
     role: "Industry Data Analytics Simulations",
