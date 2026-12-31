@@ -92,23 +92,37 @@ export const About: React.FC = () => {
             <div className="bg-stone-900 text-white rounded-2xl p-5 sm:p-6 shadow-md relative overflow-hidden">
               <div className="absolute top-0 right-0 translate-x-4 -translate-y-4 w-28 h-28 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
               
-              <div className="flex items-center gap-2 text-amber-400 mb-2">
+              <div className="flex items-center gap-2 text-amber-400 mb-2.5">
                 <Award size={15} />
                 <span className="text-[10px] font-bold uppercase tracking-wider">
-                  Intellectual Property
+                  Intellectual Property • 2 Patents Pending
                 </span>
               </div>
 
-              <h4 className="font-display-hero text-base text-white mb-1.5">
-                IoT Based Disaster Management System
-              </h4>
+              <div className="space-y-3">
+                <div>
+                  <h4 className="font-display-hero text-sm sm:text-[15px] text-white mb-1">
+                    IoT Based Disaster Management System
+                  </h4>
+                  <p className="text-[11px] text-stone-300 leading-relaxed mb-1.5">
+                    Decentralized LoRa Mesh and Edge AI system for risk prediction during infrastructure collapse.
+                  </p>
+                  <div className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-stone-800 text-amber-300 border border-stone-700">
+                    South African Patent App No. 2026/05095 (CIPC)
+                  </div>
+                </div>
 
-              <p className="text-[11px] text-stone-300 leading-relaxed mb-3">
-                Co-inventor of a patent-pending decentralized disaster mitigation system using LoRa Mesh and Edge AI for risk prediction during infrastructure collapse.
-              </p>
-
-              <div className="inline-block px-2.5 py-1 rounded-md text-[10px] font-mono font-semibold bg-stone-800 text-amber-300 border border-stone-700">
-                South African Patent App No. 2026/05095 (CIPC)
+                <div className="pt-3 border-t border-stone-800">
+                  <h4 className="font-display-hero text-sm sm:text-[15px] text-white mb-1">
+                    AI-Powered Gesture Controlled 4WD Rover
+                  </h4>
+                  <p className="text-[11px] text-stone-300 leading-relaxed mb-1.5">
+                    Edge-AI rover with real-time hand gesture control (MediaPipe, OpenCV, ESP32) — Gearup Technologies.
+                  </p>
+                  <div className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-stone-800 text-amber-300 border border-stone-700">
+                    South African Patent Pending (CIPC)
+                  </div>
+                </div>
               </div>
             </div>
           </div>

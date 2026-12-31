@@ -28,6 +28,7 @@ export interface IndustryProject {
   organization: string;
   domain: string;
   status: string;
+  patentNote?: string;
   description: string;
   iconName: 'Factory' | 'FileSearch' | 'ScanFace' | 'Building2' | 'ShieldCheck' | 'Bot';
 }
@@ -140,7 +141,7 @@ export const PERSONAL_INFO = {
     { label: "Academic CGPA", value: "9.3" },
     { label: "Open Source Repos", value: "8+" },
     { label: "Merged / Total PRs", value: "16 / 21" },
-    { label: "Patent Pending", value: "1 (CIPC)" },
+    { label: "Patent Pending", value: "2 (CIPC)" },
   ]
 };
 
@@ -433,9 +434,9 @@ export const PROJECTS: Project[] = [
     shortDescription: "Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
     fullDescription: "An interactive robotics platform demonstrating human-machine vision interfaces. A host vision node tracks hand skeleton landmarks via Google MediaPipe, translates gestures into direction and speed vectors, and broadcasts low-latency control packets to an onboard ESP32 microcontroller.",
     category: "Edge AI & Embedded",
-    tags: ["ESP32", "MediaPipe", "OpenCV", "Python", "Deep Learning", "Arduino"],
-    metric: "Sub-50ms Real-Time Vision Teleoperation",
-    status: "Hardware Deployed",
+    tags: ["ESP32", "MediaPipe", "OpenCV", "Python", "Deep Learning", "Arduino", "Patent Pending"],
+    metric: "SA Patent Pending (CIPC) | <50ms Latency",
+    status: "Patent Pending (CIPC)",
     problemStatement: "Industrial and search-and-rescue rovers operating in contaminated or hazardous environments require intuitive hands-free teleoperation without physical joysticks.",
     objectives: [
       "Implement real-time 21-point hand landmark tracking at 30+ FPS.",
@@ -453,6 +454,8 @@ export const PROJECTS: Project[] = [
       "Failsafe emergency halt triggering automatically whenever hands leave the camera frame."
     ],
     verifiedResults: [
+      "South African Patent Pending status with CIPC (Companies and Intellectual Property Commission).",
+      "Industry project developed in collaboration with Gearup Technologies.",
       "Demonstrated smooth continuous 4WD navigation in indoor testing grounds.",
       "Achieved 98% gesture classification accuracy across varied illumination."
     ],
@@ -733,6 +736,7 @@ export const INDUSTRY_PROJECTS: IndustryProject[] = [
     organization: "Gearup Technologies",
     domain: "Edge AI & Embedded",
     status: "Completed",
+    patentNote: "SA Patent Pending",
     description: "Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
     iconName: "Bot",
   },
@@ -898,6 +902,20 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     highlights: [
       "Patent Application No: 2026/05095 filed with the South African Patent Office (CIPC).",
       "Combines decentralized LoRa mesh networking with edge-computed machine learning risk indicators."
+    ]
+  },
+  {
+    id: "patent-gesture-rover",
+    title: "South African Patent — Gesture Controlled 4WD Rover",
+    subtitle: "AI-Powered Gesture Controlled 4WD Rover",
+    organization: "Companies and Intellectual Property Commission (South Africa)",
+    date: "Pending",
+    category: "Patent",
+    badge: "Patent Pending",
+    description: "Patent-pending Edge-AI robotic rover controlled through real-time hand gesture recognition using MediaPipe, OpenCV, and ESP32 wireless telemetry.",
+    highlights: [
+      "South African Patent Pending status (CIPC).",
+      "Industry project developed with Gearup Technologies."
     ]
   },
   {

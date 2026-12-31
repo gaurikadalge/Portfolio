@@ -61,14 +61,21 @@ export const IndustryProjects: React.FC = () => {
             >
               <div>
                 {/* Top Row: Icon + Status Badge */}
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center group-hover:bg-amber-100 transition-colors">
+                <div className="flex items-start justify-between gap-2 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-700 flex items-center justify-center group-hover:bg-amber-100 transition-colors shrink-0">
                     {getIcon(project.iconName)}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-                    <CheckCircle2 size={11} className="text-emerald-600" />
-                    <span>{project.status}</span>
-                  </span>
+                  <div className="flex flex-col items-end gap-1">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                      <CheckCircle2 size={11} className="text-emerald-600" />
+                      <span>{project.status}</span>
+                    </span>
+                    {project.patentNote && (
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300/80">
+                        {project.patentNote}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Index & Domain */}
